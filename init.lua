@@ -1045,15 +1045,24 @@ require("lazy").setup({
       event = { 'BufReadPost', 'BufNewFile' },
       dependencies = { 'lewis6991/gitsigns.nvim' },
       opts = {
-        handle = { color = islands.border, blend = 0 },
-        marks = {
-          GitAdd = { text = '▎', color = islands.added },
-          GitChange = { text = '▎', color = islands.changed },
-          GitDelete = { text = '▁', color = islands.deleted },
+        scrollbar = {
+          thumb = { highlight = { bg = islands.border }, blend = 0 },
         },
-        excluded_buftypes = { 'terminal', 'nofile', 'prompt', 'quickfix' },
+        marks = {
+          GitAdd = { text = '▎', highlight = { fg = islands.added } },
+          GitChange = { text = '▎', highlight = { fg = islands.changed } },
+          GitDelete = { text = '▁', highlight = { fg = islands.deleted } },
+        },
+        exclude = { buftypes = { 'terminal', 'nofile', 'prompt', 'quickfix' } },
         -- Keep this overview focused on Git; C++ diagnostics are disabled above.
-        handlers = { gitsigns = true, cursor = false, diagnostic = false },
+        -- search and marks are on by default in v2, so turn them off explicitly.
+        providers = {
+          gitsigns = true,
+          cursor = false,
+          diagnostic = false,
+          search = false,
+          marks = false,
+        },
       },
     },
 
